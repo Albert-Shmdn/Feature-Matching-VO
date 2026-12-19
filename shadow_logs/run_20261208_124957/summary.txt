@@ -1,0 +1,7 @@
+Shadow run shadow_logs/run_20261208_124957
+Frames tracked: 289   VO failures: 0   frames saved: 64
+Distance flown (GPS): 292 m   duration 64 s
+VO only                final    46.3 m (15.8% of distance)   mean   17.7   max   46.5   95th pct   42.4
+VO + satellite         final   102.0 m (34.9% of distance)   mean   75.6   max  124.5   95th pct  122.9
+Satellite fixes: 28   median off GPS 77.2 m   typical offset (bias): N +40.0 m, E +49.4 m
+VO time per frame: mean 131 ms (budget 200 ms)

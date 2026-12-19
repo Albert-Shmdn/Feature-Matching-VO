@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Shadow run map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body,#map{height:100%;margin:0}
+.box{background:#fff;padding:8px 10px;border-radius:6px;font:13px sans-serif;box-shadow:0 1px 4px #0006}
+.k{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}</style></head>
+<body><div id="map"></div><script>
+const D = {"gps": [[24.7912636, 93.9462594], [24.7912636, 93.9462593], [24.7912612, 93.9462741], [24.7912426, 93.946321], [24.7912136, 93.9463929], [24.7911765, 93.9464801], [24.7911414, 93.9465644], [24.7911058, 93.9466483], [24.7910693, 93.9467368], [24.7910353, 93.9468225], [24.7909966, 93.9469113], [24.7909615, 93.9469983], [24.790923, 93.9470914], [24.7908864, 93.947181], [24.7908483, 93.9472758], [24.7908107, 93.947369], [24.7907713, 93.9474652], [24.7907279, 93.9475593], [24.790685, 93.9476563], [24.7906399, 93.9477583], [24.7905986, 93.9478554], [24.7905554, 93.9479533], [24.7905123, 93.9480568], [24.7904681, 93.9481629], [24.7904266, 93.9482613], [24.7903797, 93.9483717], [24.7903312, 93.9484847], [24.7902855, 93.9485913], [24.7902389, 93.9486982], [24.7901923, 93.9488034], [24.7901657, 93.9488682]], "vo": [[24.7912636, 93.9462594], [24.79125986, 93.94625063], [24.7912899, 93.94622798], [24.79127597, 93.9462547], [24.79123563, 93.94632519], [24.7912024, 93.94640623], [24.79115596, 93.94649439], [24.79111322, 93.94657649], [24.79107014, 93.94666404], [24.7910319, 93.94675268], [24.79098792, 93.94683726], [24.79093722, 93.94692316], [24.79090321, 93.94701765], [24.79086403, 93.94710473], [24.79082965, 93.94719052], [24.79078107, 93.94728628], [24.79074413, 93.94738122], [24.79070562, 93.94748064], [24.79066989, 93.94758201], [24.79063317, 93.94767883], [24.79059543, 93.94778207], [24.79055514, 93.94787702], [24.79051646, 93.94797657], [24.79047722, 93.94807588], [24.79043545, 93.94818067], [24.79039023, 93.94829081], [24.79034688, 93.94840004], [24.79031195, 93.94850835], [24.79026854, 93.94861753], [24.79022413, 93.94874325], [24.79018869, 93.94884168]], "fused": [[24.7912636, 93.9462594], [24.79125986, 93.94625063], [24.7912899, 93.94622798], [24.79127597, 93.9462547], [24.79123563, 93.94632519], [24.7912024, 93.94640623], [24.79115596, 93.94649439], [24.79111322, 93.94657649], [24.79107014, 93.94666404], [24.7910319, 93.94675268], [24.79098792, 93.94683726], [24.79093722, 93.94692316], [24.79090321, 93.94701765], [24.79086403, 93.94710473], [24.79082965, 93.94719052], [24.79078107, 93.94728628], [24.79074413, 93.94738122], [24.79070562, 93.94748064], [24.79066989, 93.94758201], [24.79063317, 93.94767883], [24.79059543, 93.94778207], [24.79055514, 93.94787702], [24.79051646, 93.94797657], [24.79047722, 93.94807588], [24.79043545, 93.94818067], [24.79039023, 93.94829081], [24.79034688, 93.94840004], [24.79031195, 93.94850835], [24.79026854, 93.94861753], [24.79022413, 93.94874325], [24.79018869, 93.94884168]], "fixes": [], "rejected": [], "info": "run_20261208_141315<br>final error: VO 3.70 m, VO+satellite 3.70 m<br>GPS distance flown: 290.4 m, satellite fixes: 0 used, 0 rejected"};
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'});
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  {maxZoom:19, attribution:'Tiles &copy; Esri'});
+const map = L.map('map', {layers:[osm]});
+const g = L.polyline(D.gps, {color:'#1565c0', weight:4}).bindTooltip('True GPS path');
+const v = L.polyline(D.vo, {color:'#d32f2f', weight:3}).bindTooltip('VO only');
+const f = L.polyline(D.fused, {color:'#2e7d32', weight:4}).bindTooltip('VO + satellite');
+const fx = L.layerGroup(D.fixes.map(p => L.circleMarker([p[0],p[1]],
+  {radius:5, color:'#e65100', fillOpacity:0.9}).bindTooltip(p[2])));
+const rj = L.layerGroup(D.rejected.map(p => L.circleMarker([p[0],p[1]],
+  {radius:4, color:'#757575', fillOpacity:0.5}).bindTooltip(p[2])));
+const st = L.layerGroup([
+  L.circleMarker(D.gps[0], {radius:8, color:'#000', fillColor:'#fff', fillOpacity:1}).bindTooltip('Start'),
+  L.circleMarker(D.gps[D.gps.length-1], {radius:8, color:'#000', fillColor:'#000', fillOpacity:1}).bindTooltip('End (GPS)'),
+  L.circleMarker(D.fused[D.fused.length-1], {radius:8, color:'#2e7d32', fillColor:'#2e7d32', fillOpacity:1}).bindTooltip('End (VO+satellite)')]);
+[g, f, v, fx, st].forEach(l => l.addTo(map));
+L.control.layers({'OpenStreetMap': osm, 'Satellite photo': sat},
+  {'True GPS path': g, 'VO + satellite': f, 'VO only': v, 'Satellite fixes used': fx, 'Rejected fixes (grey)': rj, 'Start / end': st}).addTo(map);
+map.fitBounds(L.polyline(D.gps.concat(D.vo, D.fused)).getBounds().pad(0.1));
+L.control.scale({imperial:false}).addTo(map);
+const legend = L.control({position:'bottomleft'});
+legend.onAdd = () => { const d = L.DomUtil.create('div','box');
+  d.innerHTML = '<span class="k" style="background:#1565c0"></span>True GPS<br>' +
+   '<span class="k" style="background:#2e7d32"></span>VO + satellite<br>' +
+   '<span class="k" style="background:#d32f2f"></span>VO only<br>' +
+   '<span class="k" style="background:#e65100;height:8px;border-radius:4px"></span>Satellite fix<br><hr>' + D.info;
+  return d; };
+legend.addTo(map);
+</script></body></html>

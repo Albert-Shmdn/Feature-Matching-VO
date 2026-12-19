@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>AKAZE reference points</name>
+<Placemark><name>1</name><description>pixel 3105, 2999</description><Point><coordinates>93.9479172,24.7916154,0</coordinates></Point></Placemark>
+<Placemark><name>2</name><description>pixel 3441, 6477</description><Point><coordinates>93.9484037,24.7870497,0</coordinates></Point></Placemark>
+<Placemark><name>3</name><description>pixel 6266, 4181</description><Point><coordinates>93.9524887,24.7900642,0</coordinates></Point></Placemark>
+<Placemark><name>4</name><description>pixel 51, 2287</description><Point><coordinates>93.9435019,24.7925501,0</coordinates></Point></Placemark>
+<Placemark><name>5</name><description>pixel 2765, 43</description><Point><coordinates>93.9474267,24.7954966,0</coordinates></Point></Placemark>
+<Placemark><name>6</name><description>pixel 2049, 4787</description><Point><coordinates>93.9463901,24.7892689,0</coordinates></Point></Placemark>
+<Placemark><name>7</name><description>pixel 4348, 4713</description><Point><coordinates>93.9497158,24.7893656,0</coordinates></Point></Placemark>
+<Placemark><name>8</name><description>pixel 4966, 2657</description><Point><coordinates>93.9506095,24.7920646,0</coordinates></Point></Placemark>
+<Placemark><name>9</name><description>pixel 1788, 1638</description><Point><coordinates>93.9460136,24.7934029,0</coordinates></Point></Placemark>
+<Placemark><name>10</name><description>pixel 3870, 1343</description><Point><coordinates>93.9490236,24.7937892,0</coordinates></Point></Placemark>
+<Placemark><name>11</name><description>pixel 1420, 3252</description><Point><coordinates>93.9454804,24.7912836,0</coordinates></Point></Placemark>
+<Placemark><name>12</name><description>pixel 3171, 4251</description><Point><coordinates>93.9480139,24.7899722,0</coordinates></Point></Placemark>
+<Placemark><name>13</name><description>pixel 4101, 3582</description><Point><coordinates>93.9493587,24.7908502,0</coordinates></Point></Placemark>
+<Placemark><name>14</name><description>pixel 3411, 5355</description><Point><coordinates>93.9483609,24.7885223,0</coordinates></Point></Placemark>
+<Placemark><name>15</name><description>pixel 2862, 1915</description><Point><coordinates>93.9475669,24.7930383,0</coordinates></Point></Placemark>
+<Placemark><name>16</name><description>pixel 5429, 4930</description><Point><coordinates>93.9512782,24.7890811,0</coordinates></Point></Placemark>
+<Placemark><name>17</name><description>pixel 5177, 3723</description><Point><coordinates>93.9509146,24.7906654,0</coordinates></Point></Placemark>
+<Placemark><name>18</name><description>pixel 4391, 5786</description><Point><coordinates>93.9497773,24.7879565,0</coordinates></Point></Placemark>
+<Placemark><name>19</name><description>pixel 3959, 2384</description><Point><coordinates>93.9491529,24.7924232,0</coordinates></Point></Placemark>
+<Placemark><name>20</name><description>pixel 1050, 2317</description><Point><coordinates>93.9449459,24.7925111,0</coordinates></Point></Placemark>
+</Document></kml>

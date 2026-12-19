@@ -1,0 +1,4 @@
+SCALE_CORRECTION_FACTOR = 0.000824
+CAMERA_MOUNTING_ROTATION_OFFSET_DEG = -50.8
+FLIP_Y_AXIS = True
+# pairs used: 81, scale spread 22%, rotation agreement 1.00, VO_DOWNSCALE 0.5
